@@ -37,6 +37,7 @@ print("# check.py output\n")
 print("| n | graphs | pairs (G, S) | counterexamples E(G_S) < E(G) | graphs with one | numerical ties | graphs with no S giving E(G_S) > E(G) |")
 print("|---|---|---|---|---|---|---|")
 examples = {}
+small = []
 for n in range(2, NMAX + 1):
     out = subprocess.run([GENG, "-q", str(n)], capture_output=True).stdout.split(b"\n")
     graphs = [decode(l, n) for l in out if l]
@@ -54,11 +55,22 @@ for n in range(2, NMAX + 1):
         tie = np.abs(e - e0) <= 1e-6
         npairs += len(subsets); nbad += int(bad.sum()); ngbad += int(bad.any()); nties += int(tie.sum())
         nnone += int(not (e > e0 + 1e-6).any())
-        if bad.any() and n not in examples:
-            t = int(np.argmin(e - e0))
-            edges = [(i, j) for i in range(n) for j in range(i + 1, n) if A[i, j]]
-            examples[n] = (edges, subsets[t], e0, e[t])
+        if bad.any():
+            gap = float(e0 - e.min())
+            if n not in examples or gap > examples[n][0]:
+                t = int(np.argmin(e))
+                deg = A.sum(axis=1).astype(int)
+                examples[n] = (gap, sorted(deg.tolist(), reverse=True), sorted(deg[list(subsets[t])].tolist(), reverse=True), e0, float(e[t]))
+        if n == 4:
+            deg = A.sum(axis=1).astype(int)
+            for t in np.nonzero(bad)[0]:
+                small.append((sorted(deg.tolist(), reverse=True), sorted(deg[list(subsets[t])].tolist(), reverse=True), round(float(e0), 6), round(float(e[t]), 6)))
     print(f"| {n} | {len(graphs)} | {npairs} | {nbad} | {ngbad} | {nties} | {nnone} |")
 print()
-for n, (edges, S, e0, e1) in sorted(examples.items()):
-    print(f"n = {n}: first counterexample found: edges {edges}, S = {list(S)}: E(G) = {e0:.6f} > E(G_S) = {e1:.6f}")
+print("Counterexamples on 4 vertices (degree sequence of G; degrees of the looped vertices; E(G); E(G_S)):")
+for x in sorted(small):
+    print(f"  {x[0]}; loops at degrees {x[1]}; E(G) = {x[2]:.6f} > E(G_S) = {x[3]:.6f}")
+print()
+print("Largest violation for each n (degree sequence of G; degrees of the looped vertices):")
+for n, (gap, degs, sdeg, e0, e1) in sorted(examples.items()):
+    print(f"  n = {n}: E(G) - E(G_S) = {gap:.6f}; G with degrees {degs}; loops at degrees {sdeg}; E(G) = {e0:.6f}, E(G_S) = {e1:.6f}")

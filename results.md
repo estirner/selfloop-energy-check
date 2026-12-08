@@ -10,8 +10,13 @@
 | 7 | 1044 | 131544 | 6485 | 552 | 0 | 0 |
 | 8 | 12346 | 3135884 | 152352 | 8504 | 151 | 0 |
 
-n = 4: first counterexample found: edges [(0, 2), (0, 3), (1, 3), (2, 3)], S = [0, 2]: E(G) = 4.962389 > E(G_S) = 4.685846
-n = 5: first counterexample found: edges [(0, 2), (0, 4), (1, 3), (2, 4)], S = [0, 2, 4]: E(G) = 6.000000 > E(G_S) = 5.600000
-n = 6: first counterexample found: edges [(0, 3), (0, 5), (1, 4), (2, 5), (3, 5)], S = [0, 3]: E(G) = 6.962389 > E(G_S) = 6.685846
-n = 7: first counterexample found: edges [(0, 4), (0, 6), (1, 5), (1, 6), (2, 5), (4, 6)], S = [0, 4]: E(G) = 7.549246 > E(G_S) = 7.505311
-n = 8: first counterexample found: edges [(0, 5), (0, 6), (1, 5), (1, 7), (2, 5), (2, 7), (3, 6), (3, 7), (4, 6), (4, 7), (5, 7), (6, 7)], S = [1, 2, 3, 4, 5, 6, 7]: E(G) = 10.828427 > E(G_S) = 10.822990
+Counterexamples on 4 vertices (degree sequence of G; degrees of the looped vertices; E(G); E(G_S)):
+  [3, 2, 2, 1]; loops at degrees [2, 2]; E(G) = 4.962389 > E(G_S) = 4.685846
+  [3, 2, 2, 1]; loops at degrees [3, 2, 2]; E(G) = 4.962389 > E(G_S) = 4.729815
+
+Largest violation for each n (degree sequence of G; degrees of the looped vertices):
+  n = 4: E(G) - E(G_S) = 0.276542; G with degrees [3, 2, 2, 1]; loops at degrees [2, 2]; E(G) = 4.962389, E(G_S) = 4.685846
+  n = 5: E(G) - E(G_S) = 0.551335; G with degrees [4, 3, 3, 3, 1]; loops at degrees [3, 3, 3]; E(G) = 7.028274, E(G_S) = 6.476939
+  n = 6: E(G) - E(G_S) = 0.682427; G with degrees [5, 4, 4, 4, 4, 1]; loops at degrees [4, 4, 4, 4]; E(G) = 9.068140, E(G_S) = 8.385713
+  n = 7: E(G) - E(G_S) = 1.024438; G with degrees [4, 4, 4, 4, 4, 2, 2]; loops at degrees [4, 4, 4]; E(G) = 11.014007, E(G_S) = 9.989569
+  n = 8: E(G) - E(G_S) = 1.399948; G with degrees [5, 5, 5, 5, 5, 5, 2, 2]; loops at degrees [5, 5, 5, 5]; E(G) = 13.143208, E(G_S) = 11.743260

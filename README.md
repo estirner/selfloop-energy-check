@@ -38,6 +38,8 @@ B. R. Rakshith, K. C. Das, B. J. Manjunatha proved it
 | 7 | 1044 | 131544 | 6485 | 552 | 0 |
 | 8 | 12346 | 3135884 | 152352 | 8504 | 151 |
 
+- **Largest violations.** `results.md` lists, for each `n`, the largest drop `E(G) - E(G_S)` with the degree
+  sequences involved. It reaches `1.3999` at `n = 8`.
 - **Smallest counterexample.** There is none on 2 or 3 vertices. On 4 vertices the only counterexample graph is
   the paw `K_3 o K_2`, the published one. It fails for two loop sets: the two degree-2 vertices
   (`E(G_S) = 4.6858`) and those two plus the degree-3 vertex (the published `S`).
