@@ -1,0 +1,15 @@
+name: check
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y nauty
+      - run: pip install numpy==2.5.5
+      - run: GENG=$(command -v geng || command -v nauty-geng) NMAX=8 python -I check.py > out.md
+      - run: diff -u results.md out.md
